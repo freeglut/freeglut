@@ -32,6 +32,10 @@ float fgPlatformGetColor(int idx, int comp);
 void fgPlatformCopyColormap(int win);
 
 
+/* TODO: use glGetStringi for GL_EXTENSIONS in core profiles. Until then
+ * as a stopgap clear any errors raised by it on the failure path.
+ * Reported in github issue #300
+ */
 int FGAPIENTRY glutExtensionSupported(const char *ext)
 {
 	const char *str;
@@ -43,6 +47,7 @@ int FGAPIENTRY glutExtensionSupported(const char *ext)
 	if((str = (const char*)glGetString(GL_EXTENSIONS)) && fgMatchExt(str, ext)) {
 		return 1;
 	}
+	glGetError();
 	return fgPlatformExtSupported(ext);
 }
 
