@@ -102,8 +102,11 @@ FREEGLUT_PRINT_WARNINGS     [ON, OFF] Controls whether warnings are
                             provide an warning callback
 FREEGLUT_REPLACE_GLUT       [ON, OFF] Selects the glut library name (ON) or
                             freeglut (OFF). Defaults to OFF on Windows and ON
-                            elsewhere. On non-Windows platforms, GLES builds
-                            use freeglut-gles regardless of this setting.
+                            elsewhere. On non-Windows platforms without GLES,
+                            ON enables use as a drop-in replacement for GLUT
+                            by programs that link with -lglut. On non-Windows
+                            platforms, GLES builds use freeglut-gles regardless
+                            of this setting.
                             When ON, the GL/glut.h header is also installed.
 INSTALL_PDB                 [ON, OFF] MSVC only: controls whether debug
                             information files are included with the
